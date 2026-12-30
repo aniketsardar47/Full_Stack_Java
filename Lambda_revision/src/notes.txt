@@ -1,0 +1,23 @@
+Lambda -> Lambda is the anonymous function
+                - No Name
+                - No Modifier
+                - No Return Type
+
+
+Benefits of Lambda
+    - Reduce the lines of code.
+    - Sequential and Parallel execution supports by passing behaviour as an argument in methods
+    - To call APIs very effectively
+    - To Write more Readable, Maintainable and Concise Code
+
+Rules:
+    - If the body of the lambda expression contains only one statement then curly braces are optional
+    - Java compiler also inter the type of variable passed in arguments, hence type is optional
+
+Functional Interface:
+    - If the Interface contains only one abstract methods then it is Functional Interface.
+        Ex. Runnable, Callable, Comparable, etc.
+    - To call lambda we require functional interface.
+    - Lambda is used to implement functional interface in very simple and short manner.
+
+
