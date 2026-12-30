@@ -1,1 +1,5 @@
 Stream API
+    - These Stream are related to Collection Framework/(Group of Objects. These streams are very different from io stream, io stream are the sequence of data.
+    - These streams are introduced in java 1.8
+    - Stream API is basically perform bulk operations and process the objects of collection
+    - Streams reduced the code length

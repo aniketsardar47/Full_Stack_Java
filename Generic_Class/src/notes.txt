@@ -1,0 +1,149 @@
+# **Generic Class in Java**
+
+A generic class is a class that can work with different data types without rewriting the same code for each data type. Generics were introduced in Java 5 to provide type safety, code reusability, and compile-time type checking.
+
+## **1. Syntax**
+
+```java
+class ClassName<T> {
+    T variable;
+
+    ClassName(T variable) {
+        this.variable = variable;
+    }
+
+    T getValue() {
+        return variable;
+    }
+}
+```
+
+Here, `T` is a type parameter that is replaced by an actual data type when an object is created.
+
+## **2. Example of Generic Class**
+
+```java
+class Box<T> {
+    private T value;
+
+    Box(T value) {
+        this.value = value;
+    }
+
+    public T getValue() {
+        return value;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Box<Integer> b1 = new Box<>(100);
+        Box<String> b2 = new Box<>("Hello");
+
+        System.out.println(b1.getValue());
+        System.out.println(b2.getValue());
+    }
+}
+```
+
+Output:
+
+```plaintext
+100
+Hello
+```
+
+## **3. Common Generic Type Parameters**
+
+| Parameter | Meaning |
+| --------- | ------- |
+| T         | Type    |
+| E         | Element |
+| K         | Key     |
+| V         | Value   |
+| N         | Number  |
+| R         | Result  |
+
+## **4. Generic Class with Multiple Parameters**
+
+A generic class can accept more than one type parameter.
+
+```java
+class Pair<K, V> {
+    K key;
+    V value;
+
+    Pair(K key, V value) {
+        this.key = key;
+        this.value = value;
+    }
+}
+```
+
+Object creation:
+
+```java
+Pair<Integer, String> p = new Pair<>(1, "Java");
+```
+
+## **5. Bounded Generic Class**
+
+Bounded generics restrict the types that can be passed as type arguments.
+
+```java
+class Demo<T extends Number> {
+    T value;
+
+    Demo(T value) {
+        this.value = value;
+    }
+}
+```
+
+```java
+Demo<Integer> d1 = new Demo<>(10);
+Demo<Double> d2 = new Demo<>(10.5);
+
+// Invalid
+// Demo<String> d3 = new Demo<>("Hello");
+```
+
+Here, only `Number` and its subclasses are allowed.
+
+## **6. Advantages**
+
+- Provides code reusability.
+- Ensures compile-time type safety.
+- Eliminates unnecessary explicit type casting.
+- Reduces runtime type-related errors.
+- Improves code readability and maintainability.
+
+## **7. Limitations**
+
+- Primitive data types cannot be used directly.
+- Cannot create objects using `new T()`.
+- Cannot create generic arrays using `new T[10]`.
+- Static class members cannot directly use the class-level type parameter.
+- Generic type information is mostly removed at runtime through type erasure.
+
+## **8. Real-world Examples**
+
+Java Collections extensively use generic classes.
+
+```java
+ArrayList<Integer> list = new ArrayList<>();
+
+HashMap<Integer, String> map = new HashMap<>();
+
+HashSet<String> set = new HashSet<>();
+```
+
+## **9. Generic vs Non-Generic Class**
+
+| Generic class                                        | Non-generic class                                   |
+| ---------------------------------------------------- | --------------------------------------------------- |
+| Supports parameterized types                         | No type parameters                                  |
+| Provides compile-time type safety for type arguments | May require runtime type checking when using Object |
+| Avoids unnecessary casting                           | May require casting                                 |
+| Reusable across different types                      | May require separate implementations                |
+

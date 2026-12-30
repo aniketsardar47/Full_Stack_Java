@@ -1,0 +1,11 @@
+Method References
+    - Method references are the special type of lambda expression
+    - They're often used to create simple lambda expressions b referencing existing methods
+    - Each time when you are using lambda expression to just referring a method, you can replace your lambda expression with method reference
+    - we use '::' this symbol for method reference
+
+ Type of Method References
+    - Static Method
+    - Instance Method of particular object
+    - Constructor
+
